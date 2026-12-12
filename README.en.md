@@ -9,6 +9,12 @@
 
 UUI Studio is a visual application development tool built for human–AI collaboration. Developers can edit layouts, properties, and events in the designer. AI can work on the same project within the user’s approved scope. The project and business scripts remain editable after the app is built.
 
+## Website Builder Alpha
+
+Explore a real website built in Studio with its built-in AI and human approval. The homepage shows the Studio workspace, FieldKit Desk, a plan review, and a verification record.
+
+[Live website](https://uuistudio.com/) · [Website Builder release](https://github.com/felixdds/uui-studio/releases/tag/v0.2.0-alpha.1.20261212) · [Release notes](RELEASE_NOTES.en.md#website-builder-alpha--december-12-2026) · [AI Workspace tools](docs/en/ai-workspace-tools.md)
+
 ## Strategic collaboration · UCM Partnership
 
 UCM is a standards-first application architecture with a working prototype. We welcome technology partners to evaluate and develop it further.

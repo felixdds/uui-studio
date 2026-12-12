@@ -1,4 +1,15 @@
-# UUI Studio 0.2.0-alpha.1
+# UUI Studio 发行说明
+
+## Website Builder Alpha · 2026-12-12
+
+- [UUI Studio 官网](https://uuistudio.com/) 全面改版，首屏展示真实设计器。四张截图覆盖工作区、FieldKit Desk、计划审批与测试记录，页面另有明确标注的流程模拟。改版由内置 AI 完成编排与保存，用户在 Studio 内审批，导出后通过外部主机发布。
+- Windows 构建支持 AI 对 Website 进行真实浏览器测试和预览。`uui_test_app` 在 Edge 的 1280×900 和 390×844 视口测试已保存的网站，同一修订通过后可由 `uui_run_app` 打开本地预览。
+- [AI 工具参考（English）](docs/en/ai-workspace-tools.md) 列出当前 18 个函数、必填参数与审批边界，包括工程读取、素材选择与导入、保存、测试、预览和撤回。
+- 官网最终修订通过 48 项 Edge 检查，两个尺寸均经过视觉检查，并在公网验证了截图切换和流程模拟。Windows 构建通过 44 项产品契约。
+
+[Windows 安装包、便携包、网站导出包及 SHA-256 校验值](https://github.com/felixdds/uui-studio/releases/tag/v0.2.0-alpha.1.20261212)
+
+## UUI Studio 0.2.0-alpha.1
 
 这是一次底层架构迁移与跨平台构建验证的预发行。Studio 继续提供原有可视化设计和 AI 协作工作流。UCM 工程数据以 JSON 保存，生成的 APP 只带工程所需的运行代码和资源。
 

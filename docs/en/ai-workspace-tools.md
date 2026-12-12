@@ -1,0 +1,43 @@
+# UUI Studio AI Workspace tool reference
+
+The Windows Alpha exposes the `uui-authoring` v2 tools below to the model inside Studio. Call `uui_get_contracts` first to read the installed build’s `capabilityCatalog`, exact input schemas, public component definitions, and event contracts. Use the catalog from the running build when it differs from this reference.
+
+## Read and plan
+
+| Tool | Required arguments | What it does |
+| --- | --- | --- |
+| `uui_get_contracts` | None | Read the capability catalog, UUI definitions, property bindings, and public runtime declarations. |
+| `uui_get_project` | None | Read the active saved Form, event module, manifest, Form directory, targets, messages, and revision. |
+| `uui_read_form` | `formId` | Read another saved Form by stable ID without activating it. Returns both target and active revisions. |
+| `uui_list_field_translations` | `locale`, `formId`, `status`, `cursor`, `limit` | Read static field keys, source hashes, text, and translation status. Use an empty Form ID for all Forms. |
+| `uui_list_assets` | `cursor`, `limit` | List only current project asset metadata. Start pagination at zero and use a limit from 1 to 50. |
+| `uui_select_asset_file` | `category` | Ask the user to choose one file in a native picker. Category is `image`, `document`, or `data`. Selection returns an opaque ticket, basename, size, and SHA-256. |
+| `uui_get_services` | None | Read the declared managed development services, method schemas, and health checks. |
+| `uui_service_status` | None | Observe the active project’s owned managed services. |
+| `uui_propose_plan` | `understanding`, `steps`, `checks`, `scope` | Submit affected targets and verification steps for native user approval. `scope` is a JSON object encoded as a string. Wait for Studio approval. |
+| `uui_report_capability_gap` | `understanding`, `missingCapabilities`, `evidence`, `nextSteps` | Record a terminal, non-executable capability report. |
+
+## Execute after Studio approval
+
+| Tool | Required arguments | What it does |
+| --- | --- | --- |
+| `uui_apply_changes` | `expectedRevision`, `operationId`, `operations` | Atomically save the approved component, event, translation, or project changes. `operations` is a JSON array encoded as a string. |
+| `uui_import_asset` | `selectionId`, `sha256`, `destination` | Save the user-selected bytes to a new file under `assets/`. Approve the exact ticket, digest, and destination in `scope.assets`. |
+| `uui_test_app` | `expectedRevision`, `steps` | Build and run 1–80 fixed test steps. `steps` is a JSON array encoded as a string. |
+| `uui_run_app` | None | After a passing test at the current revision, open the Windows APP or the verified Website on a local loopback preview. |
+| `uui_revert_change` | `expectedRevision`, `operationId`, `changeId` | Revert an eligible task-owned save. Use a fresh operation ID. Later edits, project-settings batches, and multi-Form batches can prevent automatic revert. |
+| `uui_start_service` | `serviceId` | Start an approved, previously declared managed service with pinned inputs and a health check. |
+| `uui_stop_service` | `serviceId` | Stop the approved service owned by the current task. |
+| `uui_service_request` | `serviceId`, `method`, `params` | Invoke an approved, declared method through the local managed gateway. `params` is a JSON object encoded as a string. The tool reports response metadata and result key names. |
+
+Studio shows approval-gated tools during execution. Each call still needs a native grant for the current task and its approved scope. Read the current revision before saving or testing. Declare exact changes to project settings in `scope.projectChanges`, exact localization changes in `scope.messages`, and managed service actions and methods in `scope.services`. Propose a new plan before expanding the scope.
+
+## Website workflow
+
+1. Read the project and its contracts. For a Website’s HTML title, approve the exact setting operation `{"kind":"setting","key":"windowTitle","value":"My Website"}`. Change Form content and events through ordinary authoring operations.
+2. For an image, ask the user to select it, approve and import the exact asset, then set the image’s `Source` to its project-relative `assets/…` path.
+3. Test the saved revision. Accepted actions are `observe`, `click`, `type`, and `select`. Use public component names and check `text`, `value`, `visible`, `disabled`, or `layout`. For example, a fixed step is `{"action":"observe","observe":"Footer","property":"visible","expected":true}`.
+4. For Windows APPs the driver uses WebView2. Website tests run the same steps in isolated Microsoft Edge viewports at 1280×900 and 390×844 CSS pixels. Website receipts include checks, errors, screenshot paths, and viewport metrics. Review the rendered images, button contrast, and full page in the browser as part of visual acceptance.
+5. Run the passing revision to open the local preview. Use the exported static files in `Build/Website` for publishing through a separate hosting workflow.
+
+`uui.chooseDirectory()` is a public Windows APP event API with a user gesture. It is called by the running APP’s approved event code. The authoring tool `uui_select_asset_file` serves the separate Studio workflow for selecting a file to import. The authoring tools give the model scoped access to the current Studio project. The catalog does not expose shell execution, arbitrary filesystem browsing, an external MCP server, or a remote publish tool.

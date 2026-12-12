@@ -9,6 +9,12 @@
 
 UUI Studio 是一套支持可视化设计和 AI 协作的应用开发工具。人可以在设计器中编辑界面、属性和事件，AI 可以在批准的范围内操作同一份工程。应用生成后，工程和业务脚本仍可继续编辑。
 
+## Website Builder Alpha
+
+官网由 Studio 内置 AI 协助制作，并由用户在 Studio 内审阅和批准改动。首页展示真实的 Studio 工作区、FieldKit Desk、计划审核和测试记录。
+
+[访问官网](https://uuistudio.com/) · [Website Builder 发行版](https://github.com/felixdds/uui-studio/releases/tag/v0.2.0-alpha.1.20261212) · [本次更新](RELEASE_NOTES.md#website-builder-alpha--2026-12-12) · [AI 工具参考（English）](docs/en/ai-workspace-tools.md)
+
 ## 战略合作 · UCM Partnership
 
 UCM 架构已有可运行原型，现寻求技术伙伴共同评估与研发。欢迎了解合作提案、技术简报和演示材料。
