@@ -2,10 +2,11 @@
 
 ## Website Builder Alpha · 2026-12-12
 
-- [UUI Studio 官网](https://uuistudio.com/) 全面改版，首屏展示真实设计器。四张截图覆盖工作区、FieldKit Desk、计划审批与测试记录，页面另有明确标注的流程模拟。改版由内置 AI 完成编排与保存，用户在 Studio 内审批，导出后通过外部主机发布。
+- [UUI Studio 官网](https://uuistudio.com/) 全面改版，使用正式 Logo 和浏览器标签图标。首屏的四张真实截图覆盖工作区、FieldKit Desk、计划审批与测试记录，页面另有明确标注的流程模拟。改版由内置 AI 完成编排与保存，用户在 Studio 内审批，导出后通过外部主机发布。
 - Windows 构建支持 AI 对 Website 进行真实浏览器测试和预览。`uui_test_app` 在 Edge 的 1280×900 和 390×844 视口测试已保存的网站，同一修订通过后可由 `uui_run_app` 打开本地预览。
 - [AI 工具参考（English）](docs/en/ai-workspace-tools.md) 列出当前 18 个函数、必填参数与审批边界，包括工程读取、素材选择与导入、保存、测试、预览和撤回。
-- 官网最终修订通过 48 项 Edge 检查，两个尺寸均经过视觉检查，并在公网验证了截图切换和流程模拟。Windows 构建通过 44 项产品契约。
+- 官网加入正式 Logo 后通过 60 项 Edge 检查，两个尺寸均经过视觉检查，并在公网验证了截图切换和流程模拟。Windows 构建通过 44 项产品契约。
+- 已知问题。Studio 设计器打开此 Website 工程时可能反复记录同一条 ResizeObserver 通知，使底部错误计数持续增加。
 
 [Windows 安装包、便携包、网站导出包及 SHA-256 校验值](https://github.com/felixdds/uui-studio/releases/tag/v0.2.0-alpha.1.20261212)
 

@@ -2,10 +2,11 @@
 
 ## Website Builder Alpha · December 12, 2026
 
-- The redesigned [UUI Studio website](https://uuistudio.com/) opens with the real designer and a four-image gallery covering the workspace, FieldKit Desk, plan approval, and verification. The workflow simulation is labeled separately. Studio’s built-in AI authored the redesign; a person approved the changes and published the static export through the hosting provider.
+- The redesigned [UUI Studio website](https://uuistudio.com/) uses the official logo and tab icon. Its first screen includes the real designer and a four-image gallery covering the workspace, FieldKit Desk, plan approval, and verification. The workflow simulation is labeled separately. Studio’s built-in AI authored the redesign. A person approved the changes and published the static export through the hosting provider.
 - The Windows build gives the built-in AI a native Website test and preview workflow. `uui_test_app` tests the saved Website in Microsoft Edge at 1280×900 and 390×844. `uui_run_app` opens its local preview after the same revision passes. `uui_apply_changes` supports approved Website page content, events, and the exact `windowTitle` setting.
 - Studio’s file picker and scoped asset import support the gallery workflow. The [AI Workspace tool reference](docs/en/ai-workspace-tools.md) lists all 18 tools, their required arguments, and approval requirements.
-- The final redesign passed 48 automated Edge checks. Visual review covered both widths, and the public site’s gallery and approval simulation were exercised in Chrome. The Windows build passed 44 product contracts.
+- The branded revision passed 60 automated Edge checks. Visual review covered both widths, and the public site’s gallery and approval simulation were exercised in Chrome. The Windows build passed 44 product contracts.
+- Known issue. The Studio designer can repeatedly log the same ResizeObserver notification while displaying this Website project. The diagnostic can inflate the Studio error count.
 
 [Windows Setup, portable ZIP, static Website export, and SHA-256 checksums](https://github.com/felixdds/uui-studio/releases/tag/v0.2.0-alpha.1.20261212)
 
