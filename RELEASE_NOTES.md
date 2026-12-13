@@ -1,5 +1,14 @@
 # UUI Studio 发行说明
 
+## Windows 稳定性更新 · 2026-12-13
+
+- 修复 Studio 工具栏自动尺寸反馈引起的 ResizeObserver 错误连续刷新，以及 Relay North 在 Studio 内嵌窄屏预览中的文字裁切。
+- Website 实时预览和 AI 验证使用各自的输出目录，静态导出可以独立操作。Windows APP 每次运行使用独立载荷，旧构建目录被占用时可在新目录发布构建结果。
+- Windows APP 打包启动失败时，内置 AI 可获得错误原文、可用堆栈和证据目录。验证器能通过 WebView2 的指针输入操作原生复选框。保存、构建或运行成功后，Studio 标题栏恢复正常，历史错误仍可在诊断中查阅。
+- Windows 实测覆盖首次安装、快捷方式启动、打开旧工程、构建和运行 APP，以及升级后保留工程与设置。Relay North 在已有导出被占用时通过了内置 AI 审批、Edge 测试和本地预览。44 项产品契约通过，移动端验收暂停。
+
+[Windows x64 安装包、便携 ZIP 和 SHA-256 校验值](https://github.com/felixdds/uui-studio/releases/tag/v0.2.0-alpha.1.20261213)
+
 ## Website Builder Alpha · 2026-12-12
 
 - [UUI Studio 官网](https://uuistudio.com/) 全面改版，使用正式 Logo 和浏览器标签图标。首屏的四张真实截图覆盖工作区、FieldKit Desk、计划审批与测试记录，页面另有明确标注的流程模拟。改版由内置 AI 完成编排与保存，用户在 Studio 内审批，导出后通过外部主机发布。

@@ -40,4 +40,12 @@ Studio shows approval-gated tools during execution. Each call still needs a nati
 4. For Windows APPs the driver uses WebView2. Website tests run the same steps in isolated Microsoft Edge viewports at 1280×900 and 390×844 CSS pixels. Website receipts include checks, errors, screenshot paths, and viewport metrics. Review the rendered images, button contrast, and full page in the browser as part of visual acceptance.
 5. Run the passing revision to open the local preview. Use the exported static files in `Build/Website` for publishing through a separate hosting workflow.
 
+Local previews and AI verification use separate output directories. They leave the static export in `Build/Website` intact.
+
+## Windows APP verification
+
+Use `click` with a public component name to activate a Button or CheckBox through native pointer input. For a CheckBox, assert the resulting visible state or the business outcome of its change handler.
+
+When a packaged APP fails startup verification, the tool error includes the phase, evidence directory, and available original error and stack details. Test startup failures do not use the live interaction test allowance.
+
 `uui.chooseDirectory()` is a public Windows APP event API with a user gesture. It is called by the running APP’s approved event code. The authoring tool `uui_select_asset_file` serves the separate Studio workflow for selecting a file to import. The authoring tools give the model scoped access to the current Studio project. The catalog does not expose shell execution, arbitrary filesystem browsing, an external MCP server, or a remote publish tool.

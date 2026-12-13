@@ -1,5 +1,14 @@
 # UUI Studio release notes
 
+## Windows reliability Alpha · December 13, 2026
+
+- The Studio designer fixes the toolbar auto-sizing feedback that repeatedly reported ResizeObserver errors. The embedded narrow preview now shows text that was clipped in Relay North.
+- Website previews and AI verification use separate output directories from static export. Windows Run starts each APP from its own files, and Build can publish to a new folder if the previous output is locked.
+- Failed Windows APP startup verification gives the built-in AI the underlying error, available stack details, and the evidence location. The verifier can click CheckBox controls through WebView2 pointer input. Studio restores its normal window title after a successful save, build, or run, with past errors still available in diagnostics.
+- The Windows installer was tested for fresh installation, shortcut launch, opening an existing project, building and running an APP, and upgrade with the project and settings preserved. Relay North passed the built-in AI approval, Edge verification, and local preview workflow while its existing export was locked. The 44-product contract gate passed. Mobile device acceptance is paused.
+
+[Windows x64 Setup, portable ZIP, and SHA-256 checksums](https://github.com/felixdds/uui-studio/releases/tag/v0.2.0-alpha.1.20261213)
+
 ## Website Builder Alpha · December 12, 2026
 
 - The redesigned [UUI Studio website](https://uuistudio.com/) uses the official logo and tab icon. Its first screen includes the real designer and a four-image gallery covering the workspace, FieldKit Desk, plan approval, and verification. The workflow simulation is labeled separately. Studio’s built-in AI authored the redesign. A person approved the changes and published the static export through the hosting provider.
