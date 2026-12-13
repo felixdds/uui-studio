@@ -1,5 +1,13 @@
 # UUI Studio release notes
 
+## Studio packaging fix · December 13, 2026
+
+- The Studio packager now automatically excludes project-local AI conversations, approval and run records, and locally stored AI credentials from Windows Setup and the portable ZIP. Example project sources remain editable after installation.
+- Tested the ordinary packager with five real examples containing 15 local AI records. The source records were unchanged, and the extracted ZIP and fresh Setup installation matched the same 2,809-file package manifest. Six packaging tests and the full 44-product contract gate passed.
+- Windows x64 build `0.2.0-alpha.1-1797182230`.
+
+[Windows Setup, portable ZIP, and SHA-256 checksums](https://github.com/felixdds/uui-studio/releases/tag/v0.2.0-alpha.1.20261213.qa037)
+
 ## Windows reliability Alpha · December 13, 2026
 
 - The Studio designer fixes the toolbar auto-sizing feedback that repeatedly reported ResizeObserver errors. The embedded narrow preview now shows text that was clipped in Relay North.

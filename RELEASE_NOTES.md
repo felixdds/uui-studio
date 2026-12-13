@@ -1,5 +1,13 @@
 # UUI Studio 发行说明
 
+## Studio 打包器修复 · 2026-12-13
+
+- Studio 打包器会自动从 Windows 安装包和便携 ZIP 排除工程本机的 AI 对话、审批与运行记录，以及本机保存的 AI 凭据。随包示例源码仍可编辑。
+- 使用包含 15 个本机 AI 记录文件的五个真实示例实测。源记录哈希保持一致，便携 ZIP 解压和全新安装均符合相同的 2,809 文件载荷清单。6 项打包测试和完整的 44 项产品契约检查通过。
+- Windows x64 构建 `0.2.0-alpha.1-1797182230`。
+
+[Windows 安装包、便携 ZIP 和 SHA-256 校验值](https://github.com/felixdds/uui-studio/releases/tag/v0.2.0-alpha.1.20261213.qa037)
+
 ## Windows 稳定性更新 · 2026-12-13
 
 - 修复 Studio 工具栏自动尺寸反馈引起的 ResizeObserver 错误连续刷新，以及 Relay North 在 Studio 内嵌窄屏预览中的文字裁切。
