@@ -1,5 +1,14 @@
 # UUI Studio 发行说明
 
+## Windows AI 最小修改保护 · 2026-12-14
+
+- Studio 可从界面实际读数追溯到外部模块、动态字段、嵌套状态和异步回调，限制 AI 修改与结果无关的代码。
+- 对已支持的本地记录读写，Windows 验证器可以通过记录指纹衔接关闭前与重开后的进程。每次观察独立确定追踪截止点，排除之后才发生的写入。
+- 内置 OpenAI 在两个 Windows 工程中分别修正保存的计数和异步重量换算，每次获批后只改一个符号或数字。复验 10 项通过，另用真实轨迹回放拦截 5 项无关修改。
+- 当前 Alpha 只覆盖已验证的存储模式和异步调度。移动端验收继续暂停。Windows x64 构建 0.2.0-alpha.1-1797282411。
+
+[Windows 安装包、便携 ZIP 和 SHA-256](https://github.com/felixdds/uui-studio/releases/tag/v0.2.0-alpha.1.20261214.qa064) · [AI 接口参考（英文）](docs/en/ai-workspace-tools.md) · [交互测试接口](docs/ai-interaction-pilot.md)
+
 ## Windows 响应式断点验收 · 2026-12-14
 
 - 内置 AI 通过 `uui_get_contracts` 的 `authoring.responsive` 读取显式断点格式、支持的覆盖属性和优先级。断点包含端点，以直属父容器的可用内容宽度为准。

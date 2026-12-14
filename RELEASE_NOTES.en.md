@@ -1,5 +1,14 @@
 # UUI Studio release notes
 
+## Windows AI repair safeguards · December 14, 2026
+
+- Studio now traces observed results through external modules, dynamic fields, nested state and asynchronous callbacks. Repair proposals can target the proven calculation while leaving unrelated writes untouched.
+- For supported local record reads and writes, Windows tests can follow a saved value across an app restart. Matching record fingerprints connect the two processes. Each observation has its own trace cutoff.
+- In two Windows projects, the built-in OpenAI model corrected a saved counter and a delayed weight conversion. Each approved repair changed one token. All ten follow-up checks passed. Separate trace replays rejected five unrelated edits.
+- This alpha covers selected storage patterns and tested callback schedules. Mobile verification remains paused. Windows x64 build 0.2.0-alpha.1-1797282411.
+
+[Windows Setup, portable ZIP, and SHA-256 checksums](https://github.com/felixdds/uui-studio/releases/tag/v0.2.0-alpha.1.20261214.qa064) · [AI Workspace tool reference](docs/en/ai-workspace-tools.md)
+
 ## Windows responsive verification · December 14, 2026
 
 - The built-in AI can read explicit `Responsive` rule syntax, supported overrides, and breakpoint precedence through `uui_get_contracts` → `authoring.responsive`. The breakpoint includes its endpoint and uses the immediate parent’s available content width.
