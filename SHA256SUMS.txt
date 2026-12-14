@@ -1,2 +1,2 @@
-e9c56e986c3c369c8d51b8a5f15654ba4464ec5d363f01feedfc61c8473adfed  UUI-Studio-0.2.0-alpha.1-Windows-Setup.exe
-a7946ea0f6d60ada80e71adb1bbbf508872df5d0d5c6b910ec9ad3ddcb714934  UUI-Studio-0.2.0-alpha.1-Windows.zip
+a37b3400a6a33ddc6bc1b6d8fdee2d55db12c169b8bfaaed72f9c451c4b4b48f  UUI-Studio-0.2.0-alpha.1-Windows-Setup.exe
+896831d2642ca8a2d0e22f771bc584d67dea80626020cf40150ca1ac0080c310  UUI-Studio-0.2.0-alpha.1-Windows.zip

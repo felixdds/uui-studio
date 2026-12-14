@@ -1,5 +1,14 @@
 # UUI Studio 发行说明
 
+## Windows 响应式断点验收 · 2026-12-14
+
+- 内置 AI 通过 `uui_get_contracts` 的 `authoring.responsive` 读取显式断点格式、支持的覆盖属性和优先级。断点包含端点，以直属父容器的可用内容宽度为准。
+- Windows Website 验证新增 `uui_test_app` 的 `resize` 动作，可在同一个 Edge 页面内调宽。回执提供 `layout.usableWidth`，截图记录拍摄时的实际视口，常规桌面和窄屏双视口仍可使用。
+- Relay North 实测中，内置 OpenAI 根据英文视觉要求自行查规则，经审批后保存并复验。Windows 通过 63 项断言，模型收到六张真实画面。说明文字在 699 和 700 px 显示，在 701 px 隐藏，缩回后恢复。另一个独立网站也通过同页调宽测试。
+- Windows x64 构建 `0.2.0-alpha.1-1797264654`。移动设备验收继续暂停。
+
+[Windows 安装包、便携 ZIP 和 SHA-256](https://github.com/felixdds/uui-studio/releases/tag/v0.2.0-alpha.1.20261214.qa046) · [AI 接口参考（英文）](docs/en/ai-workspace-tools.md) · [交互测试接口](docs/ai-interaction-pilot.md)
+
 ## Studio 打包器修复 · 2026-12-13
 
 - Studio 打包器会自动从 Windows 安装包和便携 ZIP 排除工程本机的 AI 对话、审批与运行记录，以及本机保存的 AI 凭据。随包示例源码仍可编辑。

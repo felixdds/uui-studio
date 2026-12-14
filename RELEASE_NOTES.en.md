@@ -1,5 +1,14 @@
 # UUI Studio release notes
 
+## Windows responsive verification · December 14, 2026
+
+- The built-in AI can read explicit `Responsive` rule syntax, supported overrides, and breakpoint precedence through `uui_get_contracts` → `authoring.responsive`. The breakpoint includes its endpoint and uses the immediate parent’s available content width.
+- `uui_test_app` can resize the same Windows Edge page during Website verification. It reports `layout.usableWidth` and the actual viewport for each screenshot checkpoint. The default desktop and narrow viewports are still available.
+- In Relay North, the built-in OpenAI model received an English description of the desired appearance, then found the rule, saved the approved change, and verified the result. Windows tests passed 63 assertions and returned six actual images to the model. The note appeared at 699 and 700 px, disappeared at 701 px, and returned when the page was narrowed again. A separate Website also passed same-page resize verification.
+- Windows x64 build `0.2.0-alpha.1-1797264654`. Mobile device acceptance remains paused.
+
+[Windows Setup, portable ZIP, and SHA-256 checksums](https://github.com/felixdds/uui-studio/releases/tag/v0.2.0-alpha.1.20261214.qa046) · [AI Workspace tool reference](docs/en/ai-workspace-tools.md)
+
 ## Studio packaging fix · December 13, 2026
 
 - The Studio packager now automatically excludes project-local AI conversations, approval and run records, and locally stored AI credentials from Windows Setup and the portable ZIP. Example project sources remain editable after installation.
